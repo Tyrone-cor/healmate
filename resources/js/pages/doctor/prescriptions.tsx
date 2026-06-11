@@ -1,6 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { EmptyState } from '@/components/healmate/empty-state';
 import { StatusBadge } from '@/components/healmate/status-badge';
+import { formatDateTime } from '@/lib/utils';
 import doctor from '@/routes/doctor';
 
 type Prescription = {
@@ -30,9 +31,9 @@ export default function DoctorPrescriptions({
                 {prescriptions.length === 0 ? (
                     <EmptyState title="No prescriptions created yet." />
                 ) : (
-                    <div className="overflow-x-auto rounded-lg border">
+                    <div className="overflow-x-auto rounded-lg border bg-white shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none">
                         <table className="w-full text-left text-sm">
-                            <thead className="bg-muted/50 text-muted-foreground">
+                            <thead className="bg-muted/60 text-muted-foreground">
                                 <tr>
                                     <th className="px-4 py-3 font-medium">
                                         Patient
@@ -68,7 +69,9 @@ export default function DoctorPrescriptions({
                                             />
                                         </td>
                                         <td className="px-4 py-3">
-                                            {prescription.created_at}
+                                            {formatDateTime(
+                                                prescription.created_at,
+                                            )}
                                         </td>
                                     </tr>
                                 ))}

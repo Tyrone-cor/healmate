@@ -1,14 +1,22 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 
 export function StatCard({
     label,
     value,
+    className,
 }: {
     label: string;
     value: string | number;
+    className?: string;
 }) {
     return (
-        <Card className="gap-3 rounded-lg py-5">
+        <Card
+            className={cn(
+                'gap-3 rounded-lg border-sky-100/80 bg-white py-5 shadow-sm shadow-sky-100/60 dark:border-sky-950 dark:bg-card dark:shadow-none',
+                className,
+            )}
+        >
             <CardHeader className="px-5">
                 <CardTitle className="text-sm font-medium text-muted-foreground">
                     {label}

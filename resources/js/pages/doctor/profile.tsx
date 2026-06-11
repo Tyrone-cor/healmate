@@ -1,7 +1,8 @@
 import { Form, Head } from '@inertiajs/react';
 import { Save } from 'lucide-react';
 import { StatusBadge } from '@/components/healmate/status-badge';
-import { Button } from '@/components/ui/button';
+import { SubmitButton } from '@/components/healmate/submit-button';
+import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import doctor from '@/routes/doctor';
@@ -28,7 +29,7 @@ export default function DoctorProfilePage({
         <>
             <Head title="Doctor Profile" />
             <div className="grid gap-5 p-4 xl:grid-cols-[1fr_360px]">
-                <section className="rounded-lg border p-4">
+                <section className="rounded-lg border bg-white p-4 shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none">
                     <h1 className="text-2xl font-semibold">Doctor Profile</h1>
                     <p className="text-sm text-muted-foreground">
                         Keep license, specialty, and appointment-facing details
@@ -39,119 +40,182 @@ export default function DoctorProfilePage({
                         {...doctor.profile.update.form()}
                         className="mt-5 grid gap-4"
                     >
-                        <div className="grid gap-3 md:grid-cols-2">
-                            <div className="grid gap-2">
-                                <Label htmlFor="professional_title">
-                                    Professional title
-                                </Label>
-                                <Input
-                                    id="professional_title"
-                                    name="professional_title"
-                                    defaultValue={
-                                        profile?.professional_title ?? 'Dr.'
-                                    }
-                                />
-                            </div>
-                            <div className="grid gap-2">
-                                <Label htmlFor="specialty">Specialty</Label>
-                                <Input
-                                    id="specialty"
-                                    name="specialty"
-                                    defaultValue={profile?.specialty ?? ''}
-                                    required
-                                />
-                            </div>
-                        </div>
+                        {({ errors, processing }) => (
+                            <>
+                                <div className="grid gap-3 md:grid-cols-2">
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="professional_title">
+                                            Professional title
+                                        </Label>
+                                        <Input
+                                            id="professional_title"
+                                            name="professional_title"
+                                            defaultValue={
+                                                profile?.professional_title ??
+                                                'Dr.'
+                                            }
+                                            aria-invalid={Boolean(
+                                                errors.professional_title,
+                                            )}
+                                        />
+                                        <InputError
+                                            message={errors.professional_title}
+                                        />
+                                    </div>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="specialty">
+                                            Specialty
+                                        </Label>
+                                        <Input
+                                            id="specialty"
+                                            name="specialty"
+                                            defaultValue={
+                                                profile?.specialty ?? ''
+                                            }
+                                            required
+                                            aria-invalid={Boolean(
+                                                errors.specialty,
+                                            )}
+                                        />
+                                        <InputError
+                                            message={errors.specialty}
+                                        />
+                                    </div>
+                                </div>
 
-                        <div className="grid gap-3 md:grid-cols-2">
-                            <div className="grid gap-2">
-                                <Label htmlFor="prc_license_number">
-                                    PRC license number
-                                </Label>
-                                <Input
-                                    id="prc_license_number"
-                                    name="prc_license_number"
-                                    defaultValue={
-                                        profile?.prc_license_number ?? ''
-                                    }
-                                    required
-                                />
-                            </div>
-                            <div className="grid gap-2">
-                                <Label htmlFor="verification_document_path">
-                                    Verification document path
-                                </Label>
-                                <Input
-                                    id="verification_document_path"
-                                    name="verification_document_path"
-                                    defaultValue={
-                                        profile?.verification_document_path ??
-                                        ''
-                                    }
-                                />
-                            </div>
-                        </div>
+                                <div className="grid gap-3 md:grid-cols-2">
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="prc_license_number">
+                                            PRC license number
+                                        </Label>
+                                        <Input
+                                            id="prc_license_number"
+                                            name="prc_license_number"
+                                            defaultValue={
+                                                profile?.prc_license_number ??
+                                                ''
+                                            }
+                                            required
+                                            aria-invalid={Boolean(
+                                                errors.prc_license_number,
+                                            )}
+                                        />
+                                        <InputError
+                                            message={errors.prc_license_number}
+                                        />
+                                    </div>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="verification_document_path">
+                                            Verification document path
+                                        </Label>
+                                        <Input
+                                            id="verification_document_path"
+                                            name="verification_document_path"
+                                            defaultValue={
+                                                profile?.verification_document_path ??
+                                                ''
+                                            }
+                                            aria-invalid={Boolean(
+                                                errors.verification_document_path,
+                                            )}
+                                        />
+                                        <InputError
+                                            message={
+                                                errors.verification_document_path
+                                            }
+                                        />
+                                    </div>
+                                </div>
 
-                        <div className="grid gap-3 md:grid-cols-3">
-                            <div className="grid gap-2">
-                                <Label htmlFor="years_of_experience">
-                                    Years of experience
-                                </Label>
-                                <Input
-                                    id="years_of_experience"
-                                    name="years_of_experience"
-                                    type="number"
-                                    min="0"
-                                    defaultValue={
-                                        profile?.years_of_experience ?? ''
-                                    }
-                                />
-                            </div>
-                            <div className="grid gap-2">
-                                <Label htmlFor="consultation_fee">
-                                    Consultation fee
-                                </Label>
-                                <Input
-                                    id="consultation_fee"
-                                    name="consultation_fee"
-                                    type="number"
-                                    min="0"
-                                    step="0.01"
-                                    defaultValue={
-                                        profile?.consultation_fee ?? ''
-                                    }
-                                />
-                            </div>
-                            <div className="grid gap-2">
-                                <Label htmlFor="contact_number">
-                                    Contact number
-                                </Label>
-                                <Input
-                                    id="contact_number"
-                                    name="contact_number"
-                                    defaultValue={profile?.contact_number ?? ''}
-                                />
-                            </div>
-                        </div>
+                                <div className="grid gap-3 md:grid-cols-3">
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="years_of_experience">
+                                            Years of experience
+                                        </Label>
+                                        <Input
+                                            id="years_of_experience"
+                                            name="years_of_experience"
+                                            type="number"
+                                            min="0"
+                                            defaultValue={
+                                                profile?.years_of_experience ??
+                                                ''
+                                            }
+                                            aria-invalid={Boolean(
+                                                errors.years_of_experience,
+                                            )}
+                                        />
+                                        <InputError
+                                            message={errors.years_of_experience}
+                                        />
+                                    </div>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="consultation_fee">
+                                            Consultation fee
+                                        </Label>
+                                        <Input
+                                            id="consultation_fee"
+                                            name="consultation_fee"
+                                            type="number"
+                                            min="0"
+                                            step="0.01"
+                                            defaultValue={
+                                                profile?.consultation_fee ?? ''
+                                            }
+                                            aria-invalid={Boolean(
+                                                errors.consultation_fee,
+                                            )}
+                                        />
+                                        <InputError
+                                            message={errors.consultation_fee}
+                                        />
+                                    </div>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="contact_number">
+                                            Contact number
+                                        </Label>
+                                        <Input
+                                            id="contact_number"
+                                            name="contact_number"
+                                            defaultValue={
+                                                profile?.contact_number ?? ''
+                                            }
+                                            aria-invalid={Boolean(
+                                                errors.contact_number,
+                                            )}
+                                        />
+                                        <InputError
+                                            message={errors.contact_number}
+                                        />
+                                    </div>
+                                </div>
 
-                        <div className="grid gap-2">
-                            <Label htmlFor="biography">Biography</Label>
-                            <textarea
-                                id="biography"
-                                name="biography"
-                                defaultValue={profile?.biography ?? ''}
-                                className="min-h-32 rounded-md border bg-background px-3 py-2 text-sm"
-                            />
-                        </div>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="biography">Biography</Label>
+                                    <textarea
+                                        id="biography"
+                                        name="biography"
+                                        defaultValue={profile?.biography ?? ''}
+                                        aria-invalid={Boolean(errors.biography)}
+                                        className="min-h-32 rounded-md border bg-background px-3 py-2 text-sm"
+                                    />
+                                    <InputError message={errors.biography} />
+                                </div>
 
-                        <Button type="submit" className="w-fit">
-                            <Save />
-                            Save profile
-                        </Button>
+                                <SubmitButton
+                                    className="w-fit"
+                                    processing={processing}
+                                    processingLabel="Saving..."
+                                >
+                                    <Save />
+                                    Save profile
+                                </SubmitButton>
+                            </>
+                        )}
                     </Form>
                 </section>
 
-                <section className="rounded-lg border p-4">
+                <section className="rounded-lg border bg-white p-4 shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none">
                     <h2 className="font-medium">Verification</h2>
                     <div className="mt-3">
                         <StatusBadge

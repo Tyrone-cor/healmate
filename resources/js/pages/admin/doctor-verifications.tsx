@@ -1,8 +1,10 @@
 import { Form, Head } from '@inertiajs/react';
 import { Check, X } from 'lucide-react';
+import { ConfirmSubmitButton } from '@/components/healmate/confirm-submit-button';
 import { EmptyState } from '@/components/healmate/empty-state';
 import { StatusBadge } from '@/components/healmate/status-badge';
-import { Button } from '@/components/ui/button';
+import { SubmitButton } from '@/components/healmate/submit-button';
+import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import admin from '@/routes/admin';
@@ -37,13 +39,16 @@ export default function DoctorVerifications({
                 </div>
 
                 {doctors.length === 0 ? (
-                    <EmptyState title="No pending doctor verification requests." />
+                    <EmptyState
+                        title="No pending doctor verification requests."
+                        description="New doctor submissions will appear here for admin review."
+                    />
                 ) : (
                     <div className="grid gap-4">
                         {doctors.map((doctor) => (
                             <section
                                 key={doctor.id}
-                                className="rounded-lg border p-4"
+                                className="rounded-lg border bg-white p-4 shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none"
                             >
                                 <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-start">
                                     <div className="space-y-2">
@@ -94,57 +99,83 @@ export default function DoctorVerifications({
                                             )}
                                             className="grid gap-2"
                                         >
-                                            <input
-                                                type="hidden"
-                                                name="status"
-                                                value="verified"
-                                            />
-                                            <Label
-                                                htmlFor={`approve-remarks-${doctor.id}`}
-                                            >
-                                                Approval remarks
-                                            </Label>
-                                            <Input
-                                                id={`approve-remarks-${doctor.id}`}
-                                                name="remarks"
-                                            />
-                                            <Button
-                                                type="submit"
-                                                className="w-full"
-                                            >
-                                                <Check />
-                                                Approve
-                                            </Button>
+                                            {({ errors, processing }) => (
+                                                <>
+                                                    <input
+                                                        type="hidden"
+                                                        name="status"
+                                                        value="verified"
+                                                    />
+                                                    <Label
+                                                        htmlFor={`approve-remarks-${doctor.id}`}
+                                                    >
+                                                        Approval remarks
+                                                    </Label>
+                                                    <Input
+                                                        id={`approve-remarks-${doctor.id}`}
+                                                        name="remarks"
+                                                        aria-invalid={Boolean(
+                                                            errors.remarks,
+                                                        )}
+                                                    />
+                                                    <InputError
+                                                        message={errors.remarks}
+                                                    />
+                                                    <SubmitButton
+                                                        className="w-full"
+                                                        processing={processing}
+                                                        processingLabel="Approving..."
+                                                    >
+                                                        <Check />
+                                                        Approve
+                                                    </SubmitButton>
+                                                </>
+                                            )}
                                         </Form>
                                         <Form
                                             {...admin.doctorVerifications.update.form(
                                                 doctor.id,
                                             )}
+                                            id={`reject-doctor-${doctor.id}`}
                                             className="grid gap-2"
                                         >
-                                            <input
-                                                type="hidden"
-                                                name="status"
-                                                value="rejected"
-                                            />
-                                            <Label
-                                                htmlFor={`reject-remarks-${doctor.id}`}
-                                            >
-                                                Rejection remarks
-                                            </Label>
-                                            <Input
-                                                id={`reject-remarks-${doctor.id}`}
-                                                name="remarks"
-                                                required
-                                            />
-                                            <Button
-                                                type="submit"
-                                                variant="destructive"
-                                                className="w-full"
-                                            >
-                                                <X />
-                                                Reject
-                                            </Button>
+                                            {({ errors, processing }) => (
+                                                <>
+                                                    <input
+                                                        type="hidden"
+                                                        name="status"
+                                                        value="rejected"
+                                                    />
+                                                    <Label
+                                                        htmlFor={`reject-remarks-${doctor.id}`}
+                                                    >
+                                                        Rejection remarks
+                                                    </Label>
+                                                    <Input
+                                                        id={`reject-remarks-${doctor.id}`}
+                                                        name="remarks"
+                                                        required
+                                                        aria-invalid={Boolean(
+                                                            errors.remarks,
+                                                        )}
+                                                    />
+                                                    <InputError
+                                                        message={errors.remarks}
+                                                    />
+                                                    <ConfirmSubmitButton
+                                                        formId={`reject-doctor-${doctor.id}`}
+                                                        title="Reject this doctor verification?"
+                                                        description="The doctor will be notified and will not be able to accept appointments or issue medication instructions until verified."
+                                                        confirmLabel="Reject verification"
+                                                        processing={processing}
+                                                        processingLabel="Rejecting..."
+                                                        className="w-full"
+                                                    >
+                                                        <X />
+                                                        Reject
+                                                    </ConfirmSubmitButton>
+                                                </>
+                                            )}
                                         </Form>
                                     </div>
                                 </div>

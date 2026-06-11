@@ -4,6 +4,7 @@ import { EmptyState } from '@/components/healmate/empty-state';
 import { StatCard } from '@/components/healmate/stat-card';
 import { StatusBadge } from '@/components/healmate/status-badge';
 import { Button } from '@/components/ui/button';
+import { formatDateTimeParts } from '@/lib/utils';
 import doctor from '@/routes/doctor';
 
 type Appointment = {
@@ -65,7 +66,7 @@ export default function DoctorDashboard({
                     />
                 </div>
 
-                <section className="rounded-lg border">
+                <section className="rounded-lg border bg-white shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none">
                     <div className="border-b px-4 py-3">
                         <h2 className="font-medium">Pending Requests</h2>
                     </div>
@@ -76,15 +77,17 @@ export default function DoctorDashboard({
                             pendingAppointments.map((appointment) => (
                                 <div
                                     key={appointment.id}
-                                    className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3"
+                                    className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-background/70 p-3"
                                 >
                                     <div>
                                         <div className="font-medium">
                                             {appointment.patient.name}
                                         </div>
                                         <div className="text-sm text-muted-foreground">
-                                            {appointment.requested_date} at{' '}
-                                            {appointment.requested_time}
+                                            {formatDateTimeParts(
+                                                appointment.requested_date,
+                                                appointment.requested_time,
+                                            )}
                                         </div>
                                     </div>
                                     <StatusBadge status={appointment.status} />

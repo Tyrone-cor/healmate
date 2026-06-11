@@ -1,8 +1,10 @@
 import { Form, Head } from '@inertiajs/react';
 import { Power, PowerOff, Save, Search } from 'lucide-react';
+import { ConfirmSubmitButton } from '@/components/healmate/confirm-submit-button';
 import { EmptyState } from '@/components/healmate/empty-state';
 import { StatusBadge } from '@/components/healmate/status-badge';
-import { Button } from '@/components/ui/button';
+import { SubmitButton } from '@/components/healmate/submit-button';
+import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import admin from '@/routes/admin';
@@ -41,24 +43,35 @@ export default function AdminUsers({ users, filters }: Props) {
                         {...admin.users.index.form()}
                         className="flex w-full gap-2 md:max-w-md"
                     >
-                        <Input
-                            name="search"
-                            defaultValue={filters.search}
-                            placeholder="Search users"
-                        />
-                        <Button type="submit" variant="outline">
-                            <Search />
-                            Search
-                        </Button>
+                        {({ processing }) => (
+                            <>
+                                <Input
+                                    name="search"
+                                    defaultValue={filters.search}
+                                    placeholder="Search users"
+                                />
+                                <SubmitButton
+                                    variant="outline"
+                                    processing={processing}
+                                    processingLabel="Searching..."
+                                >
+                                    <Search />
+                                    Search
+                                </SubmitButton>
+                            </>
+                        )}
                     </Form>
                 </div>
 
                 {users.length === 0 ? (
-                    <EmptyState title="No users matched that search." />
+                    <EmptyState
+                        title="No users matched that search."
+                        description="Try a different name, email, or role filter."
+                    />
                 ) : (
-                    <div className="overflow-x-auto rounded-lg border">
+                    <div className="overflow-x-auto rounded-lg border bg-white shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none">
                         <table className="w-full min-w-[960px] text-left text-sm">
-                            <thead className="bg-muted/50 text-muted-foreground">
+                            <thead className="bg-muted/60 text-muted-foreground">
                                 <tr>
                                     <th className="px-4 py-3 font-medium">
                                         User
@@ -139,41 +152,87 @@ export default function AdminUsers({ users, filters }: Props) {
                                                 )}
                                                 className="grid min-w-64 gap-2"
                                             >
-                                                <Input
-                                                    name="name"
-                                                    defaultValue={user.name}
-                                                    aria-label="Name"
-                                                    required
-                                                />
-                                                <Input
-                                                    name="email"
-                                                    type="email"
-                                                    defaultValue={user.email}
-                                                    aria-label="Email"
-                                                    required
-                                                />
-                                                <select
-                                                    name="role"
-                                                    defaultValue={user.role}
-                                                    aria-label="Role"
-                                                    className="h-9 rounded-md border bg-background px-3 text-sm"
-                                                >
-                                                    {roles.map((role) => (
-                                                        <option
-                                                            key={role}
-                                                            value={role}
-                                                        >
-                                                            {role.replaceAll(
-                                                                '_',
-                                                                ' ',
+                                                {({ errors, processing }) => (
+                                                    <>
+                                                        <Input
+                                                            name="name"
+                                                            defaultValue={
+                                                                user.name
+                                                            }
+                                                            aria-label="Name"
+                                                            required
+                                                            aria-invalid={Boolean(
+                                                                errors.name,
                                                             )}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                                <Button type="submit" size="sm">
-                                                    <Save />
-                                                    Save
-                                                </Button>
+                                                        />
+                                                        <InputError
+                                                            message={
+                                                                errors.name
+                                                            }
+                                                        />
+                                                        <Input
+                                                            name="email"
+                                                            type="email"
+                                                            defaultValue={
+                                                                user.email
+                                                            }
+                                                            aria-label="Email"
+                                                            required
+                                                            aria-invalid={Boolean(
+                                                                errors.email,
+                                                            )}
+                                                        />
+                                                        <InputError
+                                                            message={
+                                                                errors.email
+                                                            }
+                                                        />
+                                                        <select
+                                                            name="role"
+                                                            defaultValue={
+                                                                user.role
+                                                            }
+                                                            aria-label="Role"
+                                                            aria-invalid={Boolean(
+                                                                errors.role,
+                                                            )}
+                                                            className="h-9 rounded-md border bg-background px-3 text-sm"
+                                                        >
+                                                            {roles.map(
+                                                                (role) => (
+                                                                    <option
+                                                                        key={
+                                                                            role
+                                                                        }
+                                                                        value={
+                                                                            role
+                                                                        }
+                                                                    >
+                                                                        {role.replaceAll(
+                                                                            '_',
+                                                                            ' ',
+                                                                        )}
+                                                                    </option>
+                                                                ),
+                                                            )}
+                                                        </select>
+                                                        <InputError
+                                                            message={
+                                                                errors.role
+                                                            }
+                                                        />
+                                                        <SubmitButton
+                                                            size="sm"
+                                                            processing={
+                                                                processing
+                                                            }
+                                                            processingLabel="Saving..."
+                                                        >
+                                                            <Save />
+                                                            Save
+                                                        </SubmitButton>
+                                                    </>
+                                                )}
                                             </Form>
                                         </td>
                                         <td className="px-4 py-3 align-top">
@@ -181,49 +240,73 @@ export default function AdminUsers({ users, filters }: Props) {
                                                 {...admin.users.status.form(
                                                     user.id,
                                                 )}
+                                                id={`user-status-${user.id}`}
                                                 className="grid min-w-56 gap-2"
                                             >
-                                                <input
-                                                    type="hidden"
-                                                    name="is_active"
-                                                    value={
-                                                        user.is_active
-                                                            ? '0'
-                                                            : '1'
-                                                    }
-                                                />
-                                                {user.is_active && (
-                                                    <div className="grid gap-1">
-                                                        <Label
-                                                            htmlFor={`reason-${user.id}`}
-                                                        >
-                                                            Disable reason
-                                                        </Label>
-                                                        <Input
-                                                            id={`reason-${user.id}`}
-                                                            name="disabled_reason"
-                                                            required
+                                                {({ errors, processing }) => (
+                                                    <>
+                                                        <input
+                                                            type="hidden"
+                                                            name="is_active"
+                                                            value={
+                                                                user.is_active
+                                                                    ? '0'
+                                                                    : '1'
+                                                            }
                                                         />
-                                                    </div>
+                                                        {user.is_active && (
+                                                            <div className="grid gap-1">
+                                                                <Label
+                                                                    htmlFor={`reason-${user.id}`}
+                                                                >
+                                                                    Disable
+                                                                    reason
+                                                                </Label>
+                                                                <Input
+                                                                    id={`reason-${user.id}`}
+                                                                    name="disabled_reason"
+                                                                    required
+                                                                    aria-invalid={Boolean(
+                                                                        errors.disabled_reason,
+                                                                    )}
+                                                                />
+                                                                <InputError
+                                                                    message={
+                                                                        errors.disabled_reason
+                                                                    }
+                                                                />
+                                                            </div>
+                                                        )}
+                                                        {user.is_active ? (
+                                                            <ConfirmSubmitButton
+                                                                formId={`user-status-${user.id}`}
+                                                                title="Disable this account?"
+                                                                description="This prevents the user from accessing protected areas until an admin reactivates the account."
+                                                                confirmLabel="Disable account"
+                                                                processing={
+                                                                    processing
+                                                                }
+                                                                processingLabel="Disabling..."
+                                                                size="sm"
+                                                            >
+                                                                <PowerOff />
+                                                                Disable
+                                                            </ConfirmSubmitButton>
+                                                        ) : (
+                                                            <SubmitButton
+                                                                variant="outline"
+                                                                size="sm"
+                                                                processing={
+                                                                    processing
+                                                                }
+                                                                processingLabel="Reactivating..."
+                                                            >
+                                                                <Power />
+                                                                Reactivate
+                                                            </SubmitButton>
+                                                        )}
+                                                    </>
                                                 )}
-                                                <Button
-                                                    type="submit"
-                                                    variant={
-                                                        user.is_active
-                                                            ? 'destructive'
-                                                            : 'outline'
-                                                    }
-                                                    size="sm"
-                                                >
-                                                    {user.is_active ? (
-                                                        <PowerOff />
-                                                    ) : (
-                                                        <Power />
-                                                    )}
-                                                    {user.is_active
-                                                        ? 'Disable'
-                                                        : 'Reactivate'}
-                                                </Button>
                                             </Form>
                                         </td>
                                     </tr>

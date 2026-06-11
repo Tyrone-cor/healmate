@@ -40,7 +40,7 @@ export default function AdminClinics({ clinics }: { clinics: Clinic[] }) {
                         {clinics.map((clinic) => (
                             <section
                                 key={clinic.id}
-                                className="rounded-lg border p-4"
+                                className="rounded-lg border bg-white p-4 shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none"
                             >
                                 <div className="grid gap-4 xl:grid-cols-[1fr_420px]">
                                     <div className="space-y-3">

@@ -2,7 +2,8 @@ import { Form, Head } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { EmptyState } from '@/components/healmate/empty-state';
 import { StatusBadge } from '@/components/healmate/status-badge';
-import { Button } from '@/components/ui/button';
+import { SubmitButton } from '@/components/healmate/submit-button';
+import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import doctor from '@/routes/doctor';
@@ -34,70 +35,116 @@ export default function DoctorClinics({ clinics }: { clinics: Clinic[] }) {
         <>
             <Head title="My Clinics" />
             <div className="grid gap-5 p-4 xl:grid-cols-[380px_1fr]">
-                <section className="rounded-lg border p-4">
+                <section className="rounded-lg border bg-white p-4 shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none">
                     <h1 className="text-xl font-semibold">Add Clinic</h1>
                     <Form
                         {...doctor.clinics.store.form()}
                         className="mt-4 grid gap-4"
                     >
-                        <div className="grid gap-2">
-                            <Label htmlFor="name">Clinic name</Label>
-                            <Input id="name" name="name" required />
-                        </div>
-                        <div className="grid gap-2">
-                            <Label htmlFor="description">Description</Label>
-                            <textarea
-                                id="description"
-                                name="description"
-                                className="min-h-24 rounded-md border bg-background px-3 py-2 text-sm"
-                            />
-                        </div>
-                        <div className="grid gap-2">
-                            <Label htmlFor="address">Address</Label>
-                            <Input id="address" name="address" required />
-                        </div>
-                        <div className="grid gap-2">
-                            <Label htmlFor="contact_number">
-                                Contact number
-                            </Label>
-                            <Input id="contact_number" name="contact_number" />
-                        </div>
-                        <div className="grid gap-2">
-                            <Label htmlFor="email">Email</Label>
-                            <Input id="email" type="email" name="email" />
-                        </div>
-                        <div className="grid gap-2">
-                            <Label>Available days</Label>
-                            <div className="grid grid-cols-2 gap-2 text-sm">
-                                {weekDays.map((day) => (
-                                    <label
-                                        key={day}
-                                        className="flex items-center gap-2 rounded-md border px-3 py-2 capitalize"
-                                    >
-                                        <input
-                                            type="checkbox"
-                                            name="available_days[]"
-                                            value={day}
-                                        />
-                                        {day}
-                                    </label>
-                                ))}
-                            </div>
-                        </div>
-                        <Button type="submit">
-                            <Plus />
-                            Create clinic
-                        </Button>
+                        {({ errors, processing }) => (
+                            <>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="name">Clinic name</Label>
+                                    <Input
+                                        id="name"
+                                        name="name"
+                                        required
+                                        aria-invalid={Boolean(errors.name)}
+                                    />
+                                    <InputError message={errors.name} />
+                                </div>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="description">
+                                        Description
+                                    </Label>
+                                    <textarea
+                                        id="description"
+                                        name="description"
+                                        aria-invalid={Boolean(
+                                            errors.description,
+                                        )}
+                                        className="min-h-24 rounded-md border bg-background px-3 py-2 text-sm"
+                                    />
+                                    <InputError message={errors.description} />
+                                </div>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="address">Address</Label>
+                                    <Input
+                                        id="address"
+                                        name="address"
+                                        required
+                                        aria-invalid={Boolean(errors.address)}
+                                    />
+                                    <InputError message={errors.address} />
+                                </div>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="contact_number">
+                                        Contact number
+                                    </Label>
+                                    <Input
+                                        id="contact_number"
+                                        name="contact_number"
+                                        aria-invalid={Boolean(
+                                            errors.contact_number,
+                                        )}
+                                    />
+                                    <InputError
+                                        message={errors.contact_number}
+                                    />
+                                </div>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="email">Email</Label>
+                                    <Input
+                                        id="email"
+                                        type="email"
+                                        name="email"
+                                        aria-invalid={Boolean(errors.email)}
+                                    />
+                                    <InputError message={errors.email} />
+                                </div>
+                                <div className="grid gap-2">
+                                    <Label>Available days</Label>
+                                    <div className="grid grid-cols-2 gap-2 text-sm">
+                                        {weekDays.map((day) => (
+                                            <label
+                                                key={day}
+                                                className="flex items-center gap-2 rounded-md border bg-background px-3 py-2 capitalize"
+                                            >
+                                                <input
+                                                    type="checkbox"
+                                                    name="available_days[]"
+                                                    value={day}
+                                                />
+                                                {day}
+                                            </label>
+                                        ))}
+                                    </div>
+                                    <InputError
+                                        message={errors.available_days}
+                                    />
+                                </div>
+                                <SubmitButton
+                                    processing={processing}
+                                    processingLabel="Creating..."
+                                >
+                                    <Plus />
+                                    Create clinic
+                                </SubmitButton>
+                            </>
+                        )}
                     </Form>
                 </section>
 
-                <section className="rounded-lg border">
+                <section className="rounded-lg border bg-white shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none">
                     <div className="border-b px-4 py-3">
                         <h2 className="font-medium">My Clinics</h2>
                     </div>
                     {clinics.length === 0 ? (
                         <div className="p-4">
-                            <EmptyState title="No clinics are linked to your account yet." />
+                            <EmptyState
+                                title="No clinics are linked to your account yet."
+                                description="Create a clinic profile to organize appointment locations."
+                            />
                         </div>
                     ) : (
                         <div className="divide-y">

@@ -3,6 +3,7 @@ import { FileText } from 'lucide-react';
 import { EmptyState } from '@/components/healmate/empty-state';
 import { StatusBadge } from '@/components/healmate/status-badge';
 import { Button } from '@/components/ui/button';
+import { formatDate } from '@/lib/utils';
 import patient from '@/routes/patient';
 
 type Prescription = {
@@ -37,7 +38,7 @@ export default function PatientPrescriptions({
                         {prescriptions.map((prescription) => (
                             <section
                                 key={prescription.id}
-                                className="flex flex-col justify-between gap-3 rounded-lg border p-4 md:flex-row md:items-center"
+                                className="flex flex-col justify-between gap-3 rounded-lg border bg-white p-4 shadow-sm shadow-sky-100/60 md:flex-row md:items-center dark:bg-card dark:shadow-none"
                             >
                                 <div>
                                     <div className="font-medium">
@@ -46,9 +47,11 @@ export default function PatientPrescriptions({
                                     </div>
                                     <div className="text-sm text-muted-foreground">
                                         {prescription.doctor?.name ?? 'Doctor'}{' '}
-                                        · Follow-up{' '}
-                                        {prescription.follow_up_date ??
-                                            'not set'}
+                                        - Follow-up{' '}
+                                        {formatDate(
+                                            prescription.follow_up_date,
+                                            'not set',
+                                        )}
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-2">

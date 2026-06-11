@@ -81,7 +81,7 @@ function StatusBreakdown({
     rows: GroupedTotal[];
 }) {
     return (
-        <section className="rounded-lg border">
+        <section className="rounded-lg border bg-white shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none">
             <div className="border-b px-4 py-3">
                 <h2 className="font-medium">{title}</h2>
             </div>

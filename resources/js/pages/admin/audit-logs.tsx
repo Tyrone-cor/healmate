@@ -1,6 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { EmptyState } from '@/components/healmate/empty-state';
 import { StatusBadge } from '@/components/healmate/status-badge';
+import { formatDateTime } from '@/lib/utils';
 import admin from '@/routes/admin';
 
 type AuditLog = {
@@ -33,9 +34,9 @@ export default function AdminAuditLogs({
                 {auditLogs.length === 0 ? (
                     <EmptyState title="No audit entries have been recorded." />
                 ) : (
-                    <div className="overflow-x-auto rounded-lg border">
+                    <div className="overflow-x-auto rounded-lg border bg-white shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none">
                         <table className="w-full min-w-[900px] text-left text-sm">
-                            <thead className="bg-muted/50 text-muted-foreground">
+                            <thead className="bg-muted/60 text-muted-foreground">
                                 <tr>
                                     <th className="px-4 py-3 font-medium">
                                         Time
@@ -58,7 +59,9 @@ export default function AdminAuditLogs({
                                 {auditLogs.map((auditLog) => (
                                     <tr key={auditLog.id} className="border-t">
                                         <td className="px-4 py-3 align-top">
-                                            {auditLog.created_at}
+                                            {formatDateTime(
+                                                auditLog.created_at,
+                                            )}
                                         </td>
                                         <td className="px-4 py-3 align-top">
                                             <div className="font-medium">

@@ -58,7 +58,7 @@ export default function PatientClinics({ clinics, filters }: Props) {
                         {clinics.map((clinic) => (
                             <section
                                 key={clinic.id}
-                                className="rounded-lg border p-4"
+                                className="rounded-lg border bg-white p-4 shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none"
                             >
                                 <div className="flex flex-wrap items-center gap-2">
                                     <h2 className="font-semibold">

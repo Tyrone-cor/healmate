@@ -4,6 +4,7 @@ import { EmptyState } from '@/components/healmate/empty-state';
 import { StatCard } from '@/components/healmate/stat-card';
 import { StatusBadge } from '@/components/healmate/status-badge';
 import { Button } from '@/components/ui/button';
+import { formatTime } from '@/lib/utils';
 import patient from '@/routes/patient';
 
 type Appointment = {
@@ -86,7 +87,7 @@ export default function PatientDashboard({
                             {todaySchedules.map((schedule) => (
                                 <div
                                     key={schedule.id}
-                                    className="rounded-lg border p-4"
+                                    className="rounded-lg border bg-white p-4 shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none"
                                 >
                                     <div className="flex items-center justify-between gap-3">
                                         <div>
@@ -96,7 +97,9 @@ export default function PatientDashboard({
                                                 }
                                             </div>
                                             <div className="text-sm text-muted-foreground">
-                                                {schedule.scheduled_time}
+                                                {formatTime(
+                                                    schedule.scheduled_time,
+                                                )}
                                             </div>
                                         </div>
                                         <StatusBadge status={schedule.status} />

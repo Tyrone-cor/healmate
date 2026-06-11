@@ -2,6 +2,7 @@ import { Form, Head } from '@inertiajs/react';
 import { Bell } from 'lucide-react';
 import { EmptyState } from '@/components/healmate/empty-state';
 import { Button } from '@/components/ui/button';
+import { formatDateTime } from '@/lib/utils';
 import notifications from '@/routes/notifications';
 
 type NotificationItem = {
@@ -42,6 +43,9 @@ export default function NotificationsIndex({
                                     </div>
                                     <div className="text-sm text-muted-foreground">
                                         {item.data.message}
+                                    </div>
+                                    <div className="mt-1 text-xs text-muted-foreground">
+                                        {formatDateTime(item.created_at)}
                                     </div>
                                 </div>
                                 {!item.read_at && (

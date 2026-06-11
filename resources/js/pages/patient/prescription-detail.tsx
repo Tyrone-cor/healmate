@@ -1,6 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { StatCard } from '@/components/healmate/stat-card';
 import { StatusBadge } from '@/components/healmate/status-badge';
+import { formatDateTimeParts, formatTime } from '@/lib/utils';
 import patient from '@/routes/patient';
 
 type Schedule = {
@@ -55,7 +56,7 @@ export default function PrescriptionDetail({
                     <StatusBadge status={prescription.status} />
                 </div>
                 {prescription.general_instructions && (
-                    <p className="rounded-lg border p-4 text-sm">
+                    <p className="rounded-lg border bg-white p-4 text-sm shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none">
                         {prescription.general_instructions}
                     </p>
                 )}
@@ -80,24 +81,28 @@ export default function PrescriptionDetail({
                     {prescription.items.map((item) => (
                         <section
                             key={item.id}
-                            className="rounded-lg border p-4"
+                            className="rounded-lg border bg-white p-4 shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none"
                         >
                             <h2 className="font-semibold">
                                 {item.medicine_name} {item.medicine_strength}
                             </h2>
                             <p className="text-sm text-muted-foreground">
-                                {item.dosage_amount} ·{' '}
-                                {item.specific_times.join(', ')}
+                                {item.dosage_amount} at{' '}
+                                {item.specific_times
+                                    .map((time) => formatTime(time))
+                                    .join(', ')}
                             </p>
                             <div className="mt-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
                                 {item.schedules.slice(0, 12).map((schedule) => (
                                     <div
                                         key={schedule.id}
-                                        className="flex items-center justify-between gap-2 rounded-lg border p-3 text-sm"
+                                        className="flex items-center justify-between gap-2 rounded-lg border bg-background/70 p-3 text-sm"
                                     >
                                         <span>
-                                            {schedule.scheduled_date}{' '}
-                                            {schedule.scheduled_time}
+                                            {formatDateTimeParts(
+                                                schedule.scheduled_date,
+                                                schedule.scheduled_time,
+                                            )}
                                         </span>
                                         <StatusBadge status={schedule.status} />
                                     </div>

@@ -3,6 +3,7 @@ import { Filter } from 'lucide-react';
 import { EmptyState } from '@/components/healmate/empty-state';
 import { StatusBadge } from '@/components/healmate/status-badge';
 import { Button } from '@/components/ui/button';
+import { formatDateTimeParts } from '@/lib/utils';
 import admin from '@/routes/admin';
 
 type Appointment = {
@@ -75,9 +76,9 @@ export default function AdminAppointments({ appointments, filters }: Props) {
                 {appointments.length === 0 ? (
                     <EmptyState title="No appointments match the current filter." />
                 ) : (
-                    <div className="overflow-x-auto rounded-lg border">
+                    <div className="overflow-x-auto rounded-lg border bg-white shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none">
                         <table className="w-full min-w-[920px] text-left text-sm">
-                            <thead className="bg-muted/50 text-muted-foreground">
+                            <thead className="bg-muted/60 text-muted-foreground">
                                 <tr>
                                     <th className="px-4 py-3 font-medium">
                                         Patient
@@ -123,8 +124,10 @@ export default function AdminAppointments({ appointments, filters }: Props) {
                                         </td>
                                         <td className="px-4 py-3 align-top">
                                             <div>
-                                                {appointment.requested_date} at{' '}
-                                                {appointment.requested_time}
+                                                {formatDateTimeParts(
+                                                    appointment.requested_date,
+                                                    appointment.requested_time,
+                                                )}
                                             </div>
                                             <div className="max-w-64 text-muted-foreground">
                                                 {appointment.reason_for_visit}
@@ -132,11 +135,10 @@ export default function AdminAppointments({ appointments, filters }: Props) {
                                         </td>
                                         <td className="px-4 py-3 align-top">
                                             {appointment.scheduled_date ? (
-                                                <>
-                                                    {appointment.scheduled_date}{' '}
-                                                    at{' '}
-                                                    {appointment.scheduled_time}
-                                                </>
+                                                formatDateTimeParts(
+                                                    appointment.scheduled_date,
+                                                    appointment.scheduled_time,
+                                                )
                                             ) : (
                                                 <span className="text-muted-foreground">
                                                     Not set

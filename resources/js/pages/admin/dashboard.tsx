@@ -64,7 +64,7 @@ export default function AdminDashboard({ stats, pendingDoctors }: Props) {
                     />
                 </div>
 
-                <section className="rounded-lg border">
+                <section className="rounded-lg border bg-white shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none">
                     <div className="border-b px-4 py-3">
                         <h2 className="font-medium">Pending Doctors</h2>
                     </div>
@@ -75,7 +75,7 @@ export default function AdminDashboard({ stats, pendingDoctors }: Props) {
                     ) : (
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm">
-                                <thead className="bg-muted/50 text-muted-foreground">
+                                <thead className="bg-muted/60 text-muted-foreground">
                                     <tr>
                                         <th className="px-4 py-3 font-medium">
                                             Doctor
