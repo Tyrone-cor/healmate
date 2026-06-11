@@ -4,9 +4,11 @@ namespace App\Http\Requests;
 
 use App\Enums\MealInstruction;
 use App\Enums\MedicineRoute;
+use App\Enums\PrescriptionStatus;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class StorePrescriptionRequest extends FormRequest
 {
@@ -30,6 +32,7 @@ class StorePrescriptionRequest extends FormRequest
             'diagnosis' => ['nullable', 'string', 'max:5000'],
             'general_instructions' => ['nullable', 'string', 'max:5000'],
             'follow_up_date' => ['nullable', 'date'],
+            'status' => ['nullable', Rule::enum(PrescriptionStatus::class)],
             'items' => ['required', 'array', 'min:1'],
             'items.*.medicine_name' => ['required', 'string', 'max:255'],
             'items.*.medicine_strength' => ['nullable', 'string', 'max:100'],
@@ -45,6 +48,45 @@ class StorePrescriptionRequest extends FormRequest
             'items.*.route' => ['nullable', Rule::enum(MedicineRoute::class)],
             'items.*.special_instructions' => ['nullable', 'string', 'max:5000'],
             'items.*.possible_side_effects_note' => ['nullable', 'string', 'max:5000'],
+        ];
+    }
+
+    /**
+     * Configure the validator instance.
+     */
+    public function after(): array
+    {
+        return [
+            function (Validator $validator): void {
+                foreach ($this->input('items', []) as $index => $item) {
+                    $times = $item['specific_times'] ?? [];
+                    $timesPerDay = $item['times_per_day'] ?? count($times);
+
+                    if ((int) $timesPerDay !== count($times)) {
+                        $validator->errors()->add(
+                            "items.{$index}.times_per_day",
+                            'The times per day must match the number of selected intake times.'
+                        );
+                    }
+
+                    if (count($times) !== count(array_unique($times))) {
+                        $validator->errors()->add(
+                            "items.{$index}.specific_times",
+                            'Each intake time must be unique for this medicine.'
+                        );
+                    }
+
+                    if (
+                        isset($item['start_date'], $item['end_date'])
+                        && strtotime((string) $item['end_date']) < strtotime((string) $item['start_date'])
+                    ) {
+                        $validator->errors()->add(
+                            "items.{$index}.end_date",
+                            'The end date must be on or after the start date.'
+                        );
+                    }
+                }
+            },
         ];
     }
 }

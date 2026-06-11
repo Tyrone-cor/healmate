@@ -40,6 +40,12 @@ class CreatePrescriptionAction
             ]);
         }
 
+        if ($appointment->prescriptions()->exists()) {
+            throw ValidationException::withMessages([
+                'appointment_id' => 'This appointment already has a prescription. Open the existing prescription to edit it.',
+            ]);
+        }
+
         return DB::transaction(function () use ($doctor, $appointment, $data): Prescription {
             $prescription = Prescription::create([
                 'appointment_id' => $appointment->id,

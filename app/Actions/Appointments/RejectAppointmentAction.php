@@ -9,6 +9,7 @@ use App\Models\Appointment;
 use App\Models\User;
 use App\Notifications\AppointmentStatusUpdatedNotification;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class RejectAppointmentAction
 {
@@ -19,6 +20,12 @@ class RejectAppointmentAction
      */
     public function handle(Appointment $appointment, User $actor, array $data): Appointment
     {
+        if ($appointment->status !== AppointmentStatus::Pending) {
+            throw ValidationException::withMessages([
+                'appointment' => 'Only pending appointments can be rejected.',
+            ]);
+        }
+
         return DB::transaction(function () use ($appointment, $actor, $data): Appointment {
             $previousStatus = $appointment->status;
 

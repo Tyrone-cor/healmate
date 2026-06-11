@@ -23,7 +23,7 @@ class DoctorAppointmentController extends Controller
     {
         return Inertia::render('doctor/appointments', [
             'appointments' => Appointment::query()
-                ->with(['patient.patientProfile', 'clinic'])
+                ->with(['patient.patientProfile', 'clinic', 'prescriptions.items'])
                 ->where('doctor_id', $request->user()->id)
                 ->latest()
                 ->get(),

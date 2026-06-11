@@ -9,6 +9,7 @@ use App\Models\Appointment;
 use App\Models\User;
 use App\Notifications\AppointmentStatusUpdatedNotification;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class RescheduleAppointmentAction
 {
@@ -19,6 +20,12 @@ class RescheduleAppointmentAction
      */
     public function handle(Appointment $appointment, User $actor, array $data): Appointment
     {
+        if (! in_array($appointment->status, [AppointmentStatus::Pending, AppointmentStatus::Approved, AppointmentStatus::Rescheduled], true)) {
+            throw ValidationException::withMessages([
+                'appointment' => 'Only open appointments can be rescheduled.',
+            ]);
+        }
+
         return DB::transaction(function () use ($appointment, $actor, $data): Appointment {
             $previousStatus = $appointment->status;
 

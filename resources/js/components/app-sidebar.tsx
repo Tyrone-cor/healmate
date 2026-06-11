@@ -108,6 +108,11 @@ export function AppSidebar() {
                 icon: ClipboardList,
             },
             {
+                title: 'Audit Logs',
+                href: doctor.auditLogs.index(),
+                icon: FileClock,
+            },
+            {
                 title: notificationTitle,
                 href: notifications.index(),
                 icon: Bell,
@@ -139,6 +144,11 @@ export function AppSidebar() {
                 title: "Today's Medicines",
                 href: patient.medicines.today(),
                 icon: Pill,
+            },
+            {
+                title: 'Audit Logs',
+                href: patient.auditLogs.index(),
+                icon: FileClock,
             },
             {
                 title: notificationTitle,

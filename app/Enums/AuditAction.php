@@ -9,6 +9,7 @@ enum AuditAction: string
     case AppointmentStatusChanged = 'appointment_status_changed';
     case PrescriptionCreated = 'prescription_created';
     case PrescriptionUpdated = 'prescription_updated';
+    case PrescriptionViewed = 'prescription_viewed';
     case MedicineLogChanged = 'medicine_log_changed';
     case UserRoleChanged = 'user_role_changed';
     case AccountDisabled = 'account_disabled';

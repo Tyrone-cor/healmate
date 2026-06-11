@@ -6,6 +6,7 @@ use App\Http\Controllers\Web\AdminClinicController;
 use App\Http\Controllers\Web\AdminReportController;
 use App\Http\Controllers\Web\AdminUserController;
 use App\Http\Controllers\Web\AppointmentController;
+use App\Http\Controllers\Web\AuditLogController;
 use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\DoctorAppointmentController;
 use App\Http\Controllers\Web\DoctorClinicController;
@@ -54,7 +55,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('appointments/{appointment}/reschedule', [DoctorAppointmentController::class, 'reschedule'])->name('appointments.reschedule');
         Route::patch('appointments/{appointment}/complete', [DoctorAppointmentController::class, 'complete'])->name('appointments.complete');
         Route::post('appointments/{appointment}/prescriptions', [PrescriptionController::class, 'store'])->name('appointments.prescriptions.store');
+        Route::patch('prescriptions/{prescription}', [PrescriptionController::class, 'update'])->name('prescriptions.update');
         Route::get('prescriptions', [PrescriptionController::class, 'index'])->name('prescriptions.index');
+        Route::get('audit-logs', [AuditLogController::class, 'doctor'])->name('audit-logs.index');
     });
 
     Route::middleware('role:patient')->prefix('patient')->name('patient.')->group(function () {
@@ -66,6 +69,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->name('appointments.cancel');
         Route::get('prescriptions', [PrescriptionController::class, 'index'])->name('prescriptions.index');
         Route::get('prescriptions/{prescription}', [PrescriptionController::class, 'show'])->name('prescriptions.show');
+        Route::get('audit-logs', [AuditLogController::class, 'patient'])->name('audit-logs.index');
         Route::get('medicines/today', [MedicineScheduleController::class, 'today'])->name('medicines.today');
         Route::post('medicine-schedules/{medicineSchedule}/taken', [MedicineScheduleController::class, 'taken'])->name('medicine-schedules.taken');
         Route::post('medicine-schedules/{medicineSchedule}/missed', [MedicineScheduleController::class, 'missed'])->name('medicine-schedules.missed');

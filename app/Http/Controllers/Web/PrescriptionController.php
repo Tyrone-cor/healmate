@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers\Web;
 
+use App\Actions\Audit\RecordAuditLogAction;
 use App\Actions\Prescriptions\CreatePrescriptionAction;
+use App\Actions\Prescriptions\UpdatePrescriptionAction;
 use App\Actions\Reports\CalculateMedicationAdherenceAction;
+use App\Enums\AuditAction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePrescriptionRequest;
 use App\Models\Appointment;
@@ -18,7 +21,7 @@ class PrescriptionController extends Controller
 {
     public function index(Request $request): Response
     {
-        $query = Prescription::query()->with(['doctor', 'patient', 'items']);
+        $query = Prescription::query()->with(['doctor', 'patient', 'appointment', 'items']);
 
         if ($request->user()->role->value === 'patient') {
             $query->where('patient_id', $request->user()->id);
@@ -43,11 +46,36 @@ class PrescriptionController extends Controller
         return back()->with('status', 'Prescription created and medicine schedules generated.');
     }
 
+    public function update(
+        StorePrescriptionRequest $request,
+        Prescription $prescription,
+        UpdatePrescriptionAction $updatePrescription,
+    ): RedirectResponse {
+        Gate::authorize('update', $prescription);
+
+        $updatePrescription->handle($prescription, $request->user(), $request->validated());
+
+        return back()->with('status', 'Prescription updated and medicine schedules regenerated.');
+    }
+
     public function show(
         Prescription $prescription,
         CalculateMedicationAdherenceAction $calculateMedicationAdherence,
+        RecordAuditLogAction $recordAuditLog,
     ): Response {
         Gate::authorize('view', $prescription);
+
+        if ($prescription->patient_id === request()->user()?->id) {
+            $recordAuditLog->handle(
+                actor: request()->user(),
+                action: AuditAction::PrescriptionViewed,
+                auditable: $prescription,
+                subject: $prescription->doctor,
+                description: 'Patient viewed prescription details.',
+                newValues: ['status' => $prescription->status->value],
+                request: request(),
+            );
+        }
 
         return Inertia::render('patient/prescription-detail', [
             'prescription' => $prescription->load(['doctor', 'patient', 'items.schedules.logs']),

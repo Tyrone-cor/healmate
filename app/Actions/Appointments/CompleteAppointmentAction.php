@@ -8,6 +8,7 @@ use App\Enums\AuditAction;
 use App\Models\Appointment;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class CompleteAppointmentAction
 {
@@ -18,6 +19,12 @@ class CompleteAppointmentAction
      */
     public function handle(Appointment $appointment, User $actor, array $data = []): Appointment
     {
+        if (! in_array($appointment->status, [AppointmentStatus::Approved, AppointmentStatus::Rescheduled], true)) {
+            throw ValidationException::withMessages([
+                'appointment' => 'Only approved or rescheduled appointments can be completed.',
+            ]);
+        }
+
         return DB::transaction(function () use ($appointment, $actor, $data): Appointment {
             $previousStatus = $appointment->status;
 
