@@ -7,7 +7,7 @@ export default function Privacy() {
             <main className="mx-auto flex max-w-3xl flex-col gap-4 p-6">
                 <h1 className="text-3xl font-semibold">Privacy Notice</h1>
                 <p className="text-muted-foreground">
-                    Medtrack stores account, appointment, prescription,
+                    HealMate stores account, appointment, prescription,
                     reminder, and patient-reported intake information to support
                     healthcare coordination between patients, doctors, clinics,
                     and authorized staff.

@@ -1,7 +1,7 @@
 import { Form, Head, Link } from '@inertiajs/react';
 import { CalendarPlus, Search } from 'lucide-react';
-import { EmptyState } from '@/components/medtrack/empty-state';
-import { StatusBadge } from '@/components/medtrack/status-badge';
+import { EmptyState } from '@/components/healmate/empty-state';
+import { StatusBadge } from '@/components/healmate/status-badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import patient from '@/routes/patient';
@@ -32,7 +32,7 @@ export default function PatientClinics({ clinics, filters }: Props) {
                     <div>
                         <h1 className="text-2xl font-semibold">Clinics</h1>
                         <p className="text-sm text-muted-foreground">
-                            Browse active clinics connected to MedTrack doctors.
+                            Browse active clinics connected to HealMate doctors.
                         </p>
                     </div>
                     <Form

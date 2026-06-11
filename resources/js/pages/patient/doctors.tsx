@@ -1,6 +1,6 @@
 import { Form, Head, Link } from '@inertiajs/react';
 import { CalendarPlus, Search } from 'lucide-react';
-import { EmptyState } from '@/components/medtrack/empty-state';
+import { EmptyState } from '@/components/healmate/empty-state';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import patient from '@/routes/patient';

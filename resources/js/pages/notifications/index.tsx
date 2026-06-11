@@ -1,6 +1,6 @@
 import { Form, Head } from '@inertiajs/react';
 import { Bell } from 'lucide-react';
-import { EmptyState } from '@/components/medtrack/empty-state';
+import { EmptyState } from '@/components/healmate/empty-state';
 import { Button } from '@/components/ui/button';
 import notifications from '@/routes/notifications';
 

@@ -7,7 +7,7 @@ export default function Disclaimer() {
             <main className="mx-auto flex max-w-3xl flex-col gap-4 p-6">
                 <h1 className="text-3xl font-semibold">Medical Disclaimer</h1>
                 <p className="text-muted-foreground">
-                    Medtrack supports appointment management, digital medication
+                    HealMate supports appointment management, digital medication
                     instructions, reminders, and patient-reported intake logs.
                 </p>
                 <p>

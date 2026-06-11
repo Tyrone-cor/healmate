@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Feature\Feature\Medtrack;
+namespace Tests\Feature\Feature\Feature\HealMate;
 
 use App\Models\PersonalAccessToken;
 use App\Models\User;
@@ -25,7 +25,7 @@ class ApiNotificationTest extends TestCase
         ]);
         $notification = $user->notifications()->create([
             'id' => (string) Str::uuid(),
-            'type' => 'medtrack.test',
+            'type' => 'healmate.test',
             'data' => ['title' => 'Prescription updated'],
         ]);
 

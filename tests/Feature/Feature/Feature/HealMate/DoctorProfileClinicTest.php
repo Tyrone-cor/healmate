@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Feature\Feature\Medtrack;
+namespace Tests\Feature\Feature\Feature\HealMate;
 
 use App\Enums\DoctorVerificationStatus;
 use App\Models\User;

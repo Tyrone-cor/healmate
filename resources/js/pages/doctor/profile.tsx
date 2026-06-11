@@ -1,6 +1,6 @@
 import { Form, Head } from '@inertiajs/react';
 import { Save } from 'lucide-react';
-import { StatusBadge } from '@/components/medtrack/status-badge';
+import { StatusBadge } from '@/components/healmate/status-badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';

@@ -1,7 +1,7 @@
 import { Form, Head } from '@inertiajs/react';
 import { Power, PowerOff, Save, Search } from 'lucide-react';
-import { EmptyState } from '@/components/medtrack/empty-state';
-import { StatusBadge } from '@/components/medtrack/status-badge';
+import { EmptyState } from '@/components/healmate/empty-state';
+import { StatusBadge } from '@/components/healmate/status-badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';

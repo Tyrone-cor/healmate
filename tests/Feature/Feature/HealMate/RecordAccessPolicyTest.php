@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Feature\Medtrack;
+namespace Tests\Feature\Feature\HealMate;
 
 use App\Models\Prescription;
 use App\Models\User;

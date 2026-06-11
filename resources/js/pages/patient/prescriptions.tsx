@@ -1,7 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { FileText } from 'lucide-react';
-import { EmptyState } from '@/components/medtrack/empty-state';
-import { StatusBadge } from '@/components/medtrack/status-badge';
+import { EmptyState } from '@/components/healmate/empty-state';
+import { StatusBadge } from '@/components/healmate/status-badge';
 import { Button } from '@/components/ui/button';
 import patient from '@/routes/patient';
 

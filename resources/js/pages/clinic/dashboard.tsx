@@ -1,6 +1,6 @@
 import { Head } from '@inertiajs/react';
-import { EmptyState } from '@/components/medtrack/empty-state';
-import { StatusBadge } from '@/components/medtrack/status-badge';
+import { EmptyState } from '@/components/healmate/empty-state';
+import { StatusBadge } from '@/components/healmate/status-badge';
 import clinic from '@/routes/clinic';
 
 type Appointment = {

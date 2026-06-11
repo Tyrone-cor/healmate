@@ -1,10 +1,10 @@
-# Medtrack AI Agent Build Prompt
+# HealMate AI Agent Build Prompt
 
 Build a full-stack healthcare appointment and medication adherence system using **Laravel, React, Inertia, PostgreSQL, and Sanctum**.
 
 ## Project Title
 
-**Medtrack: A Doctor-Patient Appointment and Medication Adherence Tracking System**
+**HealMate: A Doctor-Patient Appointment and Medication Adherence Tracking System**
 
 ## Main Goal
 

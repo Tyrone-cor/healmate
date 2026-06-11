@@ -27,12 +27,12 @@ class DatabaseSeeder extends Seeder
     {
         $admin = User::factory()->admin()->create([
             'name' => 'Admin User',
-            'email' => 'admin@medtrack.test',
+            'email' => 'admin@healmate.test',
         ]);
 
         $doctor = User::factory()->doctor()->create([
             'name' => 'Dr. Maria Santos',
-            'email' => 'doctor@medtrack.test',
+            'email' => 'doctor@healmate.test',
         ]);
 
         DoctorProfile::factory()
@@ -45,7 +45,7 @@ class DatabaseSeeder extends Seeder
 
         $pendingDoctor = User::factory()->doctor()->create([
             'name' => 'Dr. Paulo Reyes',
-            'email' => 'pending.doctor@medtrack.test',
+            'email' => 'pending.doctor@healmate.test',
         ]);
 
         DoctorProfile::factory()
@@ -58,7 +58,7 @@ class DatabaseSeeder extends Seeder
 
         $patient = User::factory()->patient()->create([
             'name' => 'Juan Dela Cruz',
-            'email' => 'patient@medtrack.test',
+            'email' => 'patient@healmate.test',
         ]);
 
         PatientProfile::factory()->for($patient)->create([
@@ -68,7 +68,7 @@ class DatabaseSeeder extends Seeder
 
         $clinic = Clinic::factory()->create([
             'created_by_doctor_id' => $doctor->id,
-            'name' => 'Medtrack Family Clinic',
+            'name' => 'HealMate Family Clinic',
             'address' => '123 Health Avenue, Quezon City',
         ]);
         $clinic->doctors()->attach($doctor->id, ['role' => 'owner']);
@@ -149,7 +149,7 @@ class DatabaseSeeder extends Seeder
             'type' => 'database',
             'data' => [
                 'title' => 'Seed data ready',
-                'message' => 'Medtrack sample users, doctors, appointments, and medicine schedules were created.',
+                'message' => 'HealMate sample users, doctors, appointments, and medicine schedules were created.',
             ],
         ]);
     }

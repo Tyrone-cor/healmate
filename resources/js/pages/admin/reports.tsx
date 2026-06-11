@@ -1,6 +1,6 @@
 import { Head } from '@inertiajs/react';
-import { StatCard } from '@/components/medtrack/stat-card';
-import { StatusBadge } from '@/components/medtrack/status-badge';
+import { StatCard } from '@/components/healmate/stat-card';
+import { StatusBadge } from '@/components/healmate/status-badge';
 import admin from '@/routes/admin';
 
 type GroupedTotal = {

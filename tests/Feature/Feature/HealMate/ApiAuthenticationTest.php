@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Feature\Medtrack;
+namespace Tests\Feature\Feature\HealMate;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;

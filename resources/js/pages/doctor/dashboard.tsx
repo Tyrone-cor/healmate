@@ -1,8 +1,8 @@
 import { Head, Link } from '@inertiajs/react';
 import { CalendarClock } from 'lucide-react';
-import { EmptyState } from '@/components/medtrack/empty-state';
-import { StatCard } from '@/components/medtrack/stat-card';
-import { StatusBadge } from '@/components/medtrack/status-badge';
+import { EmptyState } from '@/components/healmate/empty-state';
+import { StatCard } from '@/components/healmate/stat-card';
+import { StatusBadge } from '@/components/healmate/status-badge';
 import { Button } from '@/components/ui/button';
 import doctor from '@/routes/doctor';
 
