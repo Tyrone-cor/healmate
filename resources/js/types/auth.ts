@@ -2,6 +2,7 @@ export type User = {
     id: number;
     name: string;
     email: string;
+    role: 'admin' | 'doctor' | 'patient' | 'clinic_staff';
     avatar?: string;
     email_verified_at: string | null;
     two_factor_enabled?: boolean;
@@ -12,6 +13,7 @@ export type User = {
 
 export type Auth = {
     user: User;
+    unread_notifications_count: number;
 };
 
 /* @chisel-passkeys */

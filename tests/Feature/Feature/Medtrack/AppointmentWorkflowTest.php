@@ -1,0 +1,48 @@
+<?php
+
+namespace Tests\Feature\Feature\Medtrack;
+
+use App\Enums\AppointmentStatus;
+use App\Enums\AppointmentType;
+use App\Models\Appointment;
+use App\Models\DoctorProfile;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class AppointmentWorkflowTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_patient_can_request_and_doctor_can_complete_appointment(): void
+    {
+        $patient = User::factory()->patient()->create();
+        $doctor = User::factory()->doctor()->create();
+        DoctorProfile::factory()->for($doctor)->verified()->create();
+
+        $this->actingAs($patient)->post(route('patient.appointments.store'), [
+            'doctor_id' => $doctor->id,
+            'requested_date' => today()->addDay()->toDateString(),
+            'requested_time' => '09:00',
+            'reason' => 'Routine checkup',
+            'appointment_type' => AppointmentType::FaceToFace->value,
+        ])->assertRedirect();
+
+        $appointment = Appointment::firstOrFail();
+
+        $this->assertSame(AppointmentStatus::Pending, $appointment->status);
+
+        $this->actingAs($doctor)->patch(route('doctor.appointments.approve', $appointment), [
+            'scheduled_date' => today()->addDay()->toDateString(),
+            'scheduled_time' => '09:30',
+        ])->assertRedirect();
+
+        $this->assertSame(AppointmentStatus::Approved, $appointment->refresh()->status);
+
+        $this->actingAs($doctor)->patch(route('doctor.appointments.complete', $appointment), [
+            'doctor_notes' => 'Completed consultation.',
+        ])->assertRedirect();
+
+        $this->assertSame(AppointmentStatus::Completed, $appointment->refresh()->status);
+    }
+}

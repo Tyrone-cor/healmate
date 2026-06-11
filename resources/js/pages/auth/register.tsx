@@ -1,4 +1,5 @@
 import { Form, Head } from '@inertiajs/react';
+import { useState } from 'react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
@@ -14,6 +15,8 @@ type Props = {
 };
 
 export default function Register({ passwordRules }: Props) {
+    const [role, setRole] = useState('patient');
+
     return (
         <>
             <Head title="Register" />
@@ -59,11 +62,64 @@ export default function Register({ passwordRules }: Props) {
                             </div>
 
                             <div className="grid gap-2">
+                                <Label htmlFor="role">Account type</Label>
+                                <select
+                                    id="role"
+                                    name="role"
+                                    value={role}
+                                    onChange={(event) =>
+                                        setRole(event.target.value)
+                                    }
+                                    className="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                                    tabIndex={3}
+                                >
+                                    <option value="patient">Patient</option>
+                                    <option value="doctor">Doctor</option>
+                                </select>
+                                <InputError message={errors.role} />
+                            </div>
+
+                            {role === 'doctor' && (
+                                <div className="grid gap-4 rounded-lg border p-4">
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="specialty">
+                                            Specialty
+                                        </Label>
+                                        <Input
+                                            id="specialty"
+                                            name="specialty"
+                                            placeholder="Family Medicine"
+                                            required
+                                            tabIndex={4}
+                                        />
+                                        <InputError
+                                            message={errors.specialty}
+                                        />
+                                    </div>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="prc_license_number">
+                                            PRC license number
+                                        </Label>
+                                        <Input
+                                            id="prc_license_number"
+                                            name="prc_license_number"
+                                            placeholder="PRC-1234567"
+                                            required
+                                            tabIndex={5}
+                                        />
+                                        <InputError
+                                            message={errors.prc_license_number}
+                                        />
+                                    </div>
+                                </div>
+                            )}
+
+                            <div className="grid gap-2">
                                 <Label htmlFor="password">Password</Label>
                                 <PasswordInput
                                     id="password"
                                     required
-                                    tabIndex={3}
+                                    tabIndex={6}
                                     autoComplete="new-password"
                                     name="password"
                                     placeholder="Password"
@@ -79,7 +135,7 @@ export default function Register({ passwordRules }: Props) {
                                 <PasswordInput
                                     id="password_confirmation"
                                     required
-                                    tabIndex={4}
+                                    tabIndex={7}
                                     autoComplete="new-password"
                                     name="password_confirmation"
                                     placeholder="Confirm password"
@@ -93,7 +149,7 @@ export default function Register({ passwordRules }: Props) {
                             <Button
                                 type="submit"
                                 className="mt-2 w-full"
-                                tabIndex={5}
+                                tabIndex={8}
                                 data-test="register-user-button"
                             >
                                 {processing && <Spinner />}
