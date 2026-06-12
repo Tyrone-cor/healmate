@@ -14,7 +14,9 @@ class AppointmentStatusUpdatedNotification extends Notification implements Shoul
     public function __construct(
         private readonly Appointment $appointment,
         private readonly string $statusLabel,
-    ) {}
+    ) {
+        $this->afterCommit();
+    }
 
     /**
      * Get the notification's delivery channels.

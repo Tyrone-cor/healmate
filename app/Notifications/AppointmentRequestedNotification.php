@@ -11,7 +11,10 @@ class AppointmentRequestedNotification extends Notification implements ShouldQue
 {
     use Queueable;
 
-    public function __construct(private readonly Appointment $appointment) {}
+    public function __construct(private readonly Appointment $appointment)
+    {
+        $this->afterCommit();
+    }
 
     /**
      * Get the notification's delivery channels.

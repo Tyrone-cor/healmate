@@ -11,7 +11,10 @@ class MedicineReminderNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(private readonly MedicineSchedule $schedule) {}
+    public function __construct(private readonly MedicineSchedule $schedule)
+    {
+        $this->afterCommit();
+    }
 
     /**
      * Get the notification's delivery channels.

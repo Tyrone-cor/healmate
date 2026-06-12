@@ -11,7 +11,10 @@ class PrescriptionCreatedNotification extends Notification implements ShouldQueu
 {
     use Queueable;
 
-    public function __construct(private readonly Prescription $prescription) {}
+    public function __construct(private readonly Prescription $prescription)
+    {
+        $this->afterCommit();
+    }
 
     /**
      * Get the notification's delivery channels.

@@ -11,7 +11,10 @@ class DoctorVerificationStatusNotification extends Notification implements Shoul
 {
     use Queueable;
 
-    public function __construct(private readonly DoctorProfile $doctorProfile) {}
+    public function __construct(private readonly DoctorProfile $doctorProfile)
+    {
+        $this->afterCommit();
+    }
 
     /**
      * Get the notification's delivery channels.
