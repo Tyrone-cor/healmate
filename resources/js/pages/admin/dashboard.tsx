@@ -1,6 +1,16 @@
 import { Head, Link } from '@inertiajs/react';
 import { ShieldCheck } from 'lucide-react';
+import {
+    ChartCard,
+    StatusBarChart,
+    StatusPieChart,
+    TrendAreaChart,
+} from '@/components/healmate/analytics-charts';
+import type { ChartDatum } from '@/components/healmate/analytics-charts';
 import { EmptyState } from '@/components/healmate/empty-state';
+import { PageHeader } from '@/components/healmate/page-header';
+import { RoleCalendar } from '@/components/healmate/role-calendar';
+import type { CalendarEvent } from '@/components/healmate/role-calendar';
 import { StatCard } from '@/components/healmate/stat-card';
 import { StatusBadge } from '@/components/healmate/status-badge';
 import { Button } from '@/components/ui/button';
@@ -17,56 +27,117 @@ type Doctor = {
 type Props = {
     stats: Record<string, number>;
     pendingDoctors: Doctor[];
+    appointmentStatusBreakdown: ChartDatum[];
+    userRoleBreakdown: ChartDatum[];
+    appointmentTrend: ChartDatum[];
+    calendarEvents: CalendarEvent[];
 };
 
-export default function AdminDashboard({ stats, pendingDoctors }: Props) {
+export default function AdminDashboard({
+    stats,
+    pendingDoctors,
+    appointmentStatusBreakdown,
+    userRoleBreakdown,
+    appointmentTrend,
+    calendarEvents,
+}: Props) {
     return (
         <>
             <Head title="Admin Dashboard" />
-            <div className="flex flex-col gap-6 p-4">
-                <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
-                    <div>
-                        <h1 className="text-2xl font-semibold">
-                            Admin Dashboard
-                        </h1>
-                        <p className="text-sm text-muted-foreground">
-                            Users, doctor verification, appointments, and active
-                            prescription volume.
-                        </p>
-                    </div>
-                    <Button asChild variant="outline">
-                        <Link href={admin.doctorVerifications.index()}>
-                            <ShieldCheck />
-                            Review doctors
-                        </Link>
-                    </Button>
-                </div>
+            <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 md:p-6">
+                <PageHeader
+                    title="Admin Dashboard"
+                    description="System health, user activity, doctor verification, appointments, and prescription volume."
+                    actions={
+                        <Button asChild variant="outline">
+                            <Link href={admin.doctorVerifications.index()}>
+                                <ShieldCheck />
+                                Review doctors
+                            </Link>
+                        </Button>
+                    }
+                />
 
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                    <StatCard label="Users" value={stats.total_users} />
-                    <StatCard label="Patients" value={stats.total_patients} />
-                    <StatCard label="Doctors" value={stats.total_doctors} />
+                    <StatCard
+                        label="Users"
+                        value={stats.total_users}
+                        description="Registered platform accounts"
+                    />
+                    <StatCard
+                        label="Patients"
+                        value={stats.total_patients}
+                        description="Patient role accounts"
+                    />
+                    <StatCard
+                        label="Doctors"
+                        value={stats.total_doctors}
+                        description="Doctor role accounts"
+                    />
                     <StatCard
                         label="Pending verification"
                         value={stats.pending_doctor_verifications}
+                        trend={{
+                            value: stats.pending_doctor_verifications,
+                            label: 'Needs admin review',
+                            direction:
+                                stats.pending_doctor_verifications > 0
+                                    ? 'down'
+                                    : 'neutral',
+                        }}
                     />
                     <StatCard
                         label="Appointments"
                         value={stats.total_appointments}
+                        description="All appointment records"
                     />
                     <StatCard
                         label="Appointments today"
                         value={stats.appointments_today}
+                        description="Requests scheduled for today"
                     />
                     <StatCard
                         label="Active prescriptions"
                         value={stats.active_prescriptions}
+                        description="Currently active care plans"
                     />
                 </div>
 
-                <section className="rounded-lg border bg-white shadow-sm shadow-sky-100/60 dark:bg-card dark:shadow-none">
+                <RoleCalendar
+                    title="System Calendar"
+                    description="Overall appointments, important schedules, and platform activity for the current month."
+                    events={calendarEvents}
+                />
+
+                <div className="grid gap-4 xl:grid-cols-3">
+                    <ChartCard
+                        title="Appointment Trend"
+                        description="Platform appointments over the last 7 days."
+                        className="xl:col-span-2"
+                    >
+                        <TrendAreaChart data={appointmentTrend} />
+                    </ChartCard>
+                    <ChartCard
+                        title="User Roles"
+                        description="Distribution of active user roles."
+                    >
+                        <StatusPieChart data={userRoleBreakdown} />
+                    </ChartCard>
+                </div>
+
+                <ChartCard
+                    title="Appointment Status"
+                    description="System-wide appointment state breakdown."
+                >
+                    <StatusBarChart data={appointmentStatusBreakdown} />
+                </ChartCard>
+
+                <section className="rounded-lg border border-sky-100/80 bg-white shadow-sm shadow-sky-100/60 dark:border-sky-950 dark:bg-card dark:shadow-none">
                     <div className="border-b px-4 py-3">
                         <h2 className="font-medium">Pending Doctors</h2>
+                        <p className="text-sm text-muted-foreground">
+                            Verification requests ordered by most recent.
+                        </p>
                     </div>
                     {pendingDoctors.length === 0 ? (
                         <div className="p-4">

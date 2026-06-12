@@ -8,6 +8,7 @@ use App\Models\Appointment;
 use App\Models\MedicineSchedule;
 use App\Models\Prescription;
 use App\Models\User;
+use Carbon\CarbonPeriod;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -17,6 +18,14 @@ class AdminReportController extends Controller
     {
         $totalSchedules = MedicineSchedule::count();
         $takenSchedules = MedicineSchedule::where('status', MedicineScheduleStatus::Taken)->count();
+        $trendStart = today()->subDays(13);
+        $trendEnd = today();
+        $appointments = Appointment::query()
+            ->whereBetween('requested_date', [$trendStart, $trendEnd])
+            ->get(['requested_date']);
+        $medicineSchedules = MedicineSchedule::query()
+            ->whereBetween('scheduled_date', [$trendStart, $trendEnd])
+            ->get(['scheduled_date']);
 
         return Inertia::render('admin/reports', [
             'metrics' => [
@@ -38,6 +47,20 @@ class AdminReportController extends Controller
                 ->groupBy('status')
                 ->orderBy('status')
                 ->get(),
+            'appointmentTrend' => collect(CarbonPeriod::create($trendStart, $trendEnd))
+                ->map(fn ($date): array => [
+                    'name' => $date->format('M j'),
+                    'total' => $appointments->filter(fn (Appointment $appointment): bool => $appointment->requested_date->isSameDay($date))->count(),
+                ])
+                ->values()
+                ->all(),
+            'medicineTrend' => collect(CarbonPeriod::create($trendStart, $trendEnd))
+                ->map(fn ($date): array => [
+                    'name' => $date->format('M j'),
+                    'total' => $medicineSchedules->filter(fn (MedicineSchedule $schedule): bool => $schedule->scheduled_date->isSameDay($date))->count(),
+                ])
+                ->values()
+                ->all(),
         ]);
     }
 }
