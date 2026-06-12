@@ -194,34 +194,40 @@ export function RoleCalendar({
                     </div>
                 </div>
 
-                <div className="grid content-start gap-3">
+                <div className="grid min-w-0 content-start gap-3 overflow-hidden">
                     <h3 className="text-sm font-medium">Upcoming</h3>
+
                     {upcomingEvents.length === 0 ? (
                         <EmptyState
                             title="No upcoming items."
                             description="New schedules will appear here when they are added."
                         />
                     ) : (
-                        <div className="grid gap-2">
+                        <div className="grid min-w-0 gap-2 overflow-hidden">
                             {upcomingEvents.map((event) => (
                                 <div
                                     key={`${event.id}-${event.date}`}
-                                    className="rounded-lg border bg-muted/20 p-3"
+                                    className="min-w-0 overflow-hidden rounded-lg border bg-muted/20 p-3"
                                 >
-                                    <div className="flex items-start justify-between gap-3">
-                                        <div className="min-w-0">
+                                    <div className="flex min-w-0 items-start justify-between gap-3">
+                                        <div className="min-w-0 flex-1 overflow-hidden">
                                             <div className="truncate text-sm font-medium">
                                                 {event.title}
                                             </div>
+
                                             {event.subtitle && (
                                                 <div className="truncate text-xs text-muted-foreground">
                                                     {event.subtitle}
                                                 </div>
                                             )}
                                         </div>
-                                        <StatusBadge status={event.status} />
+
+                                        <div className="shrink-0">
+                                            <StatusBadge status={event.status} />
+                                        </div>
                                     </div>
-                                    <div className="mt-2 text-xs text-muted-foreground">
+
+                                    <div className="mt-2 truncate text-xs text-muted-foreground">
                                         {formatDate(event.date)}
                                         {event.time
                                             ? ` at ${formatTime(event.time)}`
