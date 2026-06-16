@@ -65,19 +65,14 @@ export function ChartCard({
     className?: string;
 }) {
     return (
-        <Card
-            className={cn(
-                'rounded-lg border-sky-100/80 bg-white shadow-sm shadow-sky-100/60 dark:border-sky-950 dark:bg-card dark:shadow-none',
-                className,
-            )}
-        >
-            <CardHeader className="gap-1 pb-2">
+        <Card className={cn('overflow-hidden', className)}>
+            <CardHeader className="gap-1 border-b border-border/60 pb-4">
                 <CardTitle className="text-base">{title}</CardTitle>
                 {description && (
                     <CardDescription>{description}</CardDescription>
                 )}
             </CardHeader>
-            <CardContent>{children}</CardContent>
+            <CardContent className="pt-5">{children}</CardContent>
         </Card>
     );
 }
@@ -87,7 +82,11 @@ export function StatusBarChart({ data }: { data: ChartDatum[] }) {
         <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data} margin={{ left: -24, right: 12 }}>
-                    <CartesianGrid vertical={false} stroke="var(--border)" />
+                    <CartesianGrid
+                        vertical={false}
+                        stroke="var(--border)"
+                        strokeDasharray="4 4"
+                    />
                     <XAxis
                         dataKey="name"
                         tick={axisStyle}
@@ -135,7 +134,11 @@ export function TrendAreaChart({ data }: { data: ChartDatum[] }) {
                             />
                         </linearGradient>
                     </defs>
-                    <CartesianGrid vertical={false} stroke="var(--border)" />
+                    <CartesianGrid
+                        vertical={false}
+                        stroke="var(--border)"
+                        strokeDasharray="4 4"
+                    />
                     <XAxis
                         dataKey="name"
                         tick={axisStyle}
@@ -162,7 +165,11 @@ export function TrendLineChart({ data }: { data: ChartDatum[] }) {
         <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data} margin={{ left: -24, right: 12 }}>
-                    <CartesianGrid vertical={false} stroke="var(--border)" />
+                    <CartesianGrid
+                        vertical={false}
+                        stroke="var(--border)"
+                        strokeDasharray="4 4"
+                    />
                     <XAxis
                         dataKey="name"
                         tick={axisStyle}

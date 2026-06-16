@@ -28,24 +28,22 @@ export function StatCard({
     return (
         <Card
             className={cn(
-                'gap-3 rounded-lg border-sky-100/80 bg-white py-5 shadow-sm shadow-sky-100/60 dark:border-sky-950 dark:bg-card dark:shadow-none',
+                'group gap-3 overflow-hidden py-5 transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-[0_18px_48px_rgb(15_23_42/0.1)] dark:hover:shadow-none',
                 className,
             )}
         >
-            <CardHeader className="px-5">
+            <CardHeader className="px-5 pb-0">
                 <CardTitle className="text-sm font-medium text-muted-foreground">
                     {label}
                 </CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 px-5">
                 <div className="flex items-end justify-between gap-3">
-                    <div className="text-2xl font-semibold tracking-tight">
-                        {value}
-                    </div>
+                    <div className="text-3xl font-semibold">{value}</div>
                     {trend && (
                         <div
                             className={cn(
-                                'rounded-full border px-2 py-0.5 text-xs font-medium',
+                                'rounded-full border px-2.5 py-1 text-xs font-medium shadow-xs',
                                 trendClasses[trend.direction ?? 'neutral'],
                             )}
                         >
@@ -54,7 +52,7 @@ export function StatCard({
                     )}
                 </div>
                 {(description || trend?.label) && (
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs leading-5 text-muted-foreground">
                         {trend?.label ?? description}
                     </p>
                 )}

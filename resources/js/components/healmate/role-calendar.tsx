@@ -104,13 +104,8 @@ export function RoleCalendar({
         .slice(0, 5);
 
     return (
-        <Card
-            className={cn(
-                'rounded-lg border-sky-100/80 bg-white shadow-sm shadow-sky-100/60 dark:border-sky-950 dark:bg-card dark:shadow-none',
-                className,
-            )}
-        >
-            <CardHeader className="flex flex-col justify-between gap-3 md:flex-row md:items-start">
+        <Card className={cn('overflow-hidden', className)}>
+            <CardHeader className="flex flex-col justify-between gap-3 border-b border-border/60 md:flex-row md:items-start">
                 <div>
                     <CardTitle className="flex items-center gap-2 text-base">
                         <CalendarDays className="size-4 text-primary" />
@@ -120,13 +115,13 @@ export function RoleCalendar({
                         <CardDescription>{description}</CardDescription>
                     )}
                 </div>
-                <div className="rounded-full border bg-muted/40 px-3 py-1 text-xs font-medium text-muted-foreground">
+                <div className="rounded-full border bg-background/80 px-3 py-1 text-xs font-medium text-muted-foreground shadow-xs">
                     {calendarTitle(currentMonth)}
                 </div>
             </CardHeader>
-            <CardContent className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_280px]">
-                <div className="overflow-hidden rounded-lg border">
-                    <div className="grid grid-cols-7 border-b bg-muted/50 text-center text-xs font-medium text-muted-foreground">
+            <CardContent className="grid gap-5 pt-5 xl:grid-cols-[minmax(0,1fr)_280px]">
+                <div className="overflow-hidden rounded-lg border bg-background/60">
+                    <div className="grid grid-cols-7 border-b bg-muted/60 text-center text-xs font-medium text-muted-foreground">
                         {weekdays.map((weekday) => (
                             <div key={weekday} className="px-2 py-2">
                                 {weekday}
@@ -145,10 +140,10 @@ export function RoleCalendar({
                                 <div
                                     key={key}
                                     className={cn(
-                                        'min-h-24 border-r border-b p-2 text-sm last:border-r-0',
+                                        'min-h-24 border-r border-b bg-card/35 p-2 text-sm last:border-r-0',
                                         !isCurrentMonth &&
-                                            'bg-muted/20 text-muted-foreground',
-                                        isToday && 'bg-primary/5',
+                                            'bg-muted/25 text-muted-foreground',
+                                        isToday && 'bg-primary/10',
                                     )}
                                 >
                                     <div
@@ -164,7 +159,7 @@ export function RoleCalendar({
                                         {dayEvents.slice(0, 2).map((event) => (
                                             <div
                                                 key={`${event.id}-${event.status}`}
-                                                className="flex min-w-0 items-center gap-1.5 rounded-md bg-background/80 px-1.5 py-1 text-xs shadow-xs"
+                                                className="flex min-w-0 items-center gap-1.5 rounded-md border border-border/50 bg-background/85 px-1.5 py-1 text-xs shadow-xs"
                                                 title={event.title}
                                             >
                                                 <span
@@ -207,7 +202,7 @@ export function RoleCalendar({
                             {upcomingEvents.map((event) => (
                                 <div
                                     key={`${event.id}-${event.date}`}
-                                    className="min-w-0 overflow-hidden rounded-lg border bg-muted/20 p-3"
+                                    className="min-w-0 overflow-hidden rounded-lg border bg-background/70 p-3 shadow-xs"
                                 >
                                     <div className="flex min-w-0 items-start justify-between gap-3">
                                         <div className="min-w-0 flex-1 overflow-hidden">
@@ -223,7 +218,9 @@ export function RoleCalendar({
                                         </div>
 
                                         <div className="shrink-0">
-                                            <StatusBadge status={event.status} />
+                                            <StatusBadge
+                                                status={event.status}
+                                            />
                                         </div>
                                     </div>
 
